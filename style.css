@@ -1,0 +1,152 @@
+/* Force tous les éléments à inclure leurs bordures et marges intérieures dans le calcul de leur taille totale */
+* { box-sizing: border-box; }
+
+/* Ouvre la zone permettant de créer des variables de couleurs réutilisables partout dans le fichier */
+:root {
+  /* Définit la couleur bleu marine foncé (utilisée pour la bannière du haut) */
+  --navy: #142b4a;
+  /* Définit la couleur bleue principale (utilisée pour les boutons et les chiffres) */
+  --blue: #2563eb;
+  /* Définit la couleur gris-bleu très clair pour le fond général de la page */
+  --bg: #f3f6fb;
+  /* Définit la couleur très sombre pour le texte principal */
+  --text: #172033;
+  /* Définit la couleur grise pour les textes secondaires moins importants */
+  --muted: #667085;
+  /* Définit la couleur gris clair pour les bordures des cadres et des lignes du tableau */
+  --border: #e2e8f0;
+/* Ferme la déclaration des variables globales */
+}
+
+/* Cible le corps général de toute la page web */
+body {
+  /* Supprime les marges par défaut du navigateur et définit la police d'écriture */
+  margin: 0; font-family: Arial, Helvetica, sans-serif;
+  /* Applique la couleur de fond claire et la couleur de texte sombre créées plus haut */
+  background: var(--bg); color: var(--text);
+/* Ferme les règles du corps de la page */
+}
+
+/* Cible la bannière supérieure (l'en-tête de la page) */
+.topbar {
+  /* Met un fond bleu marine, un texte blanc et ajoute des marges intérieures */
+  background: var(--navy); color: white; padding: 28px 6%;
+  /* Aligne le bloc de titre à gauche et l'indicateur de statut tout à droite */
+  display: flex; align-items: center; justify-content: space-between;
+  /* Crée un écart minimum de 20px et permet aux éléments de passer à la ligne sur petit écran */
+  gap: 20px; flex-wrap: wrap;
+/* Ferme les règles de la bannière */
+}
+
+/* Définit une taille pour le titre principal qui s'adapte automatiquement à la taille de l'écran */
+h1 { margin: 5px 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+
+/* Stylise le petit texte "TABLEAU DE BORD" avec des lettres espacées et en bleu clair */
+.eyebrow { margin: 0; letter-spacing: 2px; font-size: .75rem; color: #b9d2ff; }
+
+/* Colore le sous-titre explicatif en gris-bleu clair et retire sa marge du bas */
+.subtitle { margin-bottom: 0; color: #d7e2f3; }
+
+/* Donne à l'indicateur "Système actif" une forme de pilule arrondie avec un fond bleu moyen */
+.status { background: #21456d; padding: 10px 14px; border-radius: 20px; }
+
+/* Limite la largeur du contenu central à 1100px maximum et le centre au milieu de l'écran */
+.container { max-width: 1100px; margin: 28px auto; padding: 0 18px; }
+
+/* Organise les 3 cartes de statistiques sur 3 colonnes de largeur égale avec 16px d'écart */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+/* Cible à la fois les 3 cartes de statistiques et les grands panneaux de contenu */
+.stat-card, .panel {
+  /* Applique un fond blanc, une fine bordure grise et arrondit les coins des boîtes */
+  background: white; border: 1px solid var(--border); border-radius: 14px;
+  /* Ajoute une marge intérieure de 20px et une ombre très légère sous les boîtes */
+  padding: 20px; box-shadow: 0 4px 16px rgba(20,43,74,.04);
+/* Ferme les règles communes aux cartes et aux panneaux */
+}
+
+/* Affiche le titre de chaque statistique sur sa propre ligne et en couleur grise */
+.stat-card span { display: block; color: var(--muted); }
+
+/* Affiche le chiffre de la statistique en très grand et en bleu juste en dessous du titre */
+.stat-card strong { display: block; margin-top: 10px; font-size: 2rem; color: var(--blue); }
+
+/* Ajoute un espace vide de 20px au-dessus de chaque grand panneau blanc */
+.panel { margin-top: 20px; }
+
+/* Retire la marge supérieure des titres secondaires (h2) et fixe leur taille */
+h2 { margin-top: 0; font-size: 1.2rem; }
+
+/* Empile les éléments du formulaire verticalement avec 10px d'écart et limite sa largeur à 520px */
+form { display: grid; gap: 10px; max-width: 520px; }
+
+/* Affiche le texte des étiquettes (labels) du formulaire en semi-gras */
+label { font-weight: 600; font-size: .9rem; }
+
+/* Cible tous les champs de saisie de texte de la page */
+input {
+  /* Étire le champ sur toute la largeur disponible avec une marge interne de 12px et une bordure grise */
+  width: 100%; padding: 12px; border: 1px solid #cbd5e1;
+  /* Arrondit les coins du champ, conserve la police de la page et met un fond blanc */
+  border-radius: 8px; font: inherit; background: white;
+/* Ferme les règles des champs de saisie */
+}
+
+/* Entoure le champ de saisie d'une bordure bleue lorsqu'on clique dedans pour écrire */
+input:focus { outline: 2px solid #93c5fd; border-color: var(--blue); }
+
+/* Cible tous les boutons de la page */
+button {
+  /* Supprime la bordure par défaut, arrondit les coins et définit la taille intérieure du bouton */
+  border: 0; border-radius: 8px; padding: 12px 16px;
+  /* Colore le bouton en bleu, le texte en blanc gras, et affiche une petite main au survol */
+  background: var(--blue); color: white; font-weight: 700; cursor: pointer;
+/* Ferme les règles des boutons */
+}
+
+/* Assombrit légèrement le bouton lorsqu'on passe la souris dessus */
+button:hover { filter: brightness(.94); }
+
+/* Cible spécifiquement le bouton de sortie d'un véhicule pour le colorer en rouge et le rendre plus petit */
+button.exit { background: #b42318; padding: 8px 10px; }
+
+/* Réserve une hauteur minimale pour les messages de notification et les colore en vert par défaut */
+.message { min-height: 1.2em; color: #176b3a; }
+
+/* Change la couleur du message en rouge lorsqu'il s'agit d'une alerte d'erreur */
+.message.error { color: #b42318; }
+
+/* Aligne le titre "Véhicules présents" à gauche et la barre de recherche à droite sur la même ligne */
+.list-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+/* Limite la largeur de la barre de recherche à 280 pixels sur ordinateur */
+.list-heading input { max-width: 280px; }
+
+/* Ajoute une barre de défilement horizontale au tableau s'il est trop large pour l'écran */
+.table-wrap { overflow-x: auto; }
+
+/* Étire le tableau sur 100% de la largeur et fusionne les bordures des cellules entre elles */
+table { width: 100%; border-collapse: collapse; min-width: 650px; }
+
+/* Aligne le texte à gauche dans les cases du tableau et ajoute une ligne grise de séparation en bas */
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border); }
+
+/* Colore la ligne des titres du tableau avec un texte gris et un fond gris très clair */
+th { color: var(--muted); background: #f8fafc; }
+
+/* Centre et colore en gris le message indiquant qu'aucun véhicule n'est garé */
+#emptyState { color: var(--muted); text-align: center; }
+
+/* Centre le texte du pied de page tout en bas et le colore en gris */
+footer { text-align: center; color: var(--muted); padding: 25px; }
+
+/* Ouvre la zone des règles qui s'appliquent uniquement sur les petits écrans (moins de 700px de large) */
+@media (max-width: 700px) {
+  /* Empile les 3 cartes de statistiques les unes sous les autres (1 seule colonne) sur mobile */
+  .stats { grid-template-columns: 1fr; }
+  /* Place la barre de recherche en dessous du titre "Véhicules présents" au lieu d'être à côté */
+  .list-heading { align-items: stretch; flex-direction: column; }
+  /* Permet à la barre de recherche de prendre 100% de la largeur sur téléphone (ligne complétée) */
+  .list-heading input { max-width: 100%; }
+/* Ferme la zone des règles pour petits écrans */
+}

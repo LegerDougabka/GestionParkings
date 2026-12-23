@@ -1,0 +1,130 @@
+<!-- Indique au navigateur qu'il s'agit d'un document HTML5 -->
+<!DOCTYPE html>
+<!-- Ouvre la balise principale du document et définit la langue en français -->
+<html lang="fr">
+<!-- Ouvre l'en-tête contenant les paramètres invisibles de la page -->
+<head>
+  <!-- Assure l'affichage correct des caractères spéciaux et des accents -->
+  <meta charset="UTF-8">
+  <!-- Adapte automatiquement la mise en page à la taille de l'écran (ordinateur ou téléphone) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Définit le titre de la page qui s'affiche dans l'onglet du navigateur -->
+  <title>Gestion moderne des parkings</title>
+  <!-- Relie cette page HTML au fichier externe "style.css" pour appliquer les couleurs et la mise en forme -->
+  <link rel="stylesheet" href="style.css">
+<!-- Ferme la partie d'en-tête de la page -->
+</head>
+<!-- Ouvre le corps de la page qui contient tout ce qui sera visible à l'écran -->
+<body>
+  <!-- Crée la bannière supérieure (en-tête visuel) de la page -->
+  <header class="topbar">
+    <!-- Crée une boîte pour regrouper les titres à gauche de la bannière -->
+    <div>
+      <!-- Affiche un petit texte d'introduction au-dessus du titre principal -->
+      <p class="eyebrow">TABLEAU DE BORD</p>
+      <!-- Affiche le titre principal de l'application -->
+      <h1>Gestion du parking</h1>
+      <!-- Affiche une phrase explicative sous le titre principal -->
+      <p class="subtitle">Suivez les entrées, sorties et places disponibles.</p>
+    <!-- Ferme la boîte regroupant les titres -->
+    </div>
+    <!-- Affiche un petit indicateur visuel montrant que le système est actif -->
+    <span class="status">● Système local actif</span>
+  <!-- Ferme la bannière supérieure -->
+  </header>
+
+  <!-- Ouvre la zone contenant le cœur de l'application -->
+  <main class="container">
+    <!-- Crée une première section dédiée à l'affichage des compteurs (statistiques) -->
+    <section class="stats" aria-label="Statistiques du parking">
+      <!-- Crée la première carte de statistique -->
+      <article class="stat-card">
+        <!-- Affiche le texte "Capacité totale" suivi du chiffre "20" en gras -->
+        <span>Capacité totale</span><strong id="totalPlaces">20</strong>
+      <!-- Ferme la première carte -->
+      </article>
+      <!-- Crée la deuxième carte de statistique -->
+      <article class="stat-card">
+        <!-- Affiche "Places occupées" et le chiffre "0" (qui sera modifié par le JavaScript grâce à son id) -->
+        <span>Places occupées</span><strong id="occupiedPlaces">0</strong>
+      <!-- Ferme la deuxième carte -->
+      </article>
+      <!-- Crée la troisième carte de statistique -->
+      <article class="stat-card">
+        <!-- Affiche "Places libres" et le chiffre "20" (modifiable par le JavaScript grâce à son id) -->
+        <span>Places libres</span><strong id="freePlaces">20</strong>
+      <!-- Ferme la troisième carte -->
+      </article>
+    <!-- Ferme la section des statistiques -->
+    </section>
+
+    <!-- Ouvre une deuxième section (panneau) pour le formulaire d'ajout -->
+    <section class="panel">
+      <!-- Affiche le titre de ce panneau -->
+      <h2>Enregistrer une entrée</h2>
+      <!-- Ouvre le formulaire qui permettra d'ajouter une voiture -->
+      <form id="entryForm">
+        <!-- Affiche le titre du champ pour la plaque d'immatriculation -->
+        <label for="plate">Immatriculation *</label>
+        <!-- Crée un champ de texte obligatoire ("required"), limité à 15 caractères, avec un exemple grisé -->
+        <input id="plate" maxlength="15" placeholder="Ex. AB-123-CD" required>
+        <!-- Affiche le titre du champ pour le nom du conducteur -->
+        <label for="driver">Nom du conducteur (facultatif)</label>
+        <!-- Crée un champ de texte facultatif limité à 60 caractères -->
+        <input id="driver" maxlength="60" placeholder="Nom du conducteur">
+        <!-- Crée le bouton pour valider et envoyer le formulaire -->
+        <button type="submit">Enregistrer le véhicule</button>
+      <!-- Ferme le formulaire -->
+      </form>
+      <!-- Crée un paragraphe vide où le JavaScript affichera les messages de succès ou d'erreur -->
+      <p id="message" class="message" role="status"></p>
+    <!-- Ferme le panneau du formulaire -->
+    </section>
+
+    <!-- Ouvre une troisième section (panneau) pour afficher la liste des voitures garées -->
+    <section class="panel">
+      <!-- Regroupe le titre de la liste et la barre de recherche pour les aligner côte à côte -->
+      <div class="list-heading">
+        <!-- Affiche le titre de la liste -->
+        <h2>Véhicules présents</h2>
+        <!-- Crée une barre de recherche pour filtrer les voitures par numéro de plaque -->
+        <input id="search" type="search" placeholder="Rechercher une plaque">
+      <!-- Ferme le groupe d'en-tête de la liste -->
+      </div>
+      <!-- Crée une boîte autour du tableau pour gérer l'affichage sur les petits écrans -->
+      <div class="table-wrap">
+        <!-- Ouvre le tableau qui va contenir la liste des voitures -->
+        <table>
+          <!-- Ouvre la zone d'en-tête du tableau (les titres des colonnes) -->
+          <thead>
+            <!-- Crée la ligne des titres du tableau -->
+            <tr>
+              <!-- Crée les 3 premières colonnes : Place, Immatriculation et Conducteur -->
+              <th>Place</th><th>Immatriculation</th><th>Conducteur</th>
+              <!-- Crée les 2 dernières colonnes : Heure d'entrée et Action (pour le bouton de sortie) -->
+              <th>Entrée</th><th>Action</th>
+            <!-- Ferme la ligne des titres -->
+            </tr>
+          <!-- Ferme l'en-tête du tableau -->
+          </thead>
+          <!-- Crée le corps du tableau (vide au départ, il sera rempli automatiquement par le JavaScript) -->
+          <tbody id="vehicleRows"></tbody>
+        <!-- Ferme le tableau -->
+        </table>
+      <!-- Ferme la boîte entourant le tableau -->
+      </div>
+      <!-- Affiche un texte par défaut tant qu'aucune voiture n'est garée dans le parking -->
+      <p id="emptyState">Aucun véhicule enregistré pour le moment.</p>
+    <!-- Ferme le panneau de la liste des véhicules -->
+    </section>
+  <!-- Ferme la zone principale de l'application -->
+  </main>
+
+  <!-- Affiche le pied de page tout en bas de l'écran -->
+  <footer>Projet étudiant — Outils de Développement Web</footer>
+  <!-- Charge et exécute le fichier externe "app.js" qui contient tout le code JavaScript -->
+  <script src="app.js"></script>
+<!-- Ferme le corps visible de la page -->
+</body>
+<!-- Ferme définitivement le document HTML -->
+</html>
